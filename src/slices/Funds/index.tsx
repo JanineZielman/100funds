@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, useEffect, useState } from "react";
-import { Content } from "@prismicio/client";
+import { Content, ImageField } from "@prismicio/client";
 import { SliceComponentProps } from "@prismicio/react";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 import styles from "./index.module.scss";
@@ -11,28 +11,42 @@ import styles from "./index.module.scss";
  */
 export type FondsProps = SliceComponentProps<Content.FondsSlice>;
 
+type SliderImage = ImageField;
+
 function shuffle<T>(array: T[]): T[] {
   return [...array].sort(() => Math.random() - 0.5);
 }
 
 /**
- * Collects all images for a fund:
- * - the fund's own image
- * - all images from linked_fund.home_slider
+ * Collect all images for a fund:
+ * - fund image
+ * - linked_fund.home_slider images
  */
-const getFundImages = (fund: any) => {
-  const linkedImages =
-    fund?.linked_fund?.data?.home_slider?.map(
-      (slide: any) => slide.image
-    ) || [];
+const getFundImages = (
+  fund: Content.FondsSlice["primary"]["funds"][number]
+): SliderImage[] => {
+  // Start with the main fund image
+  const images: SliderImage[] = [fund.image].filter(Boolean) as SliderImage[];
 
-  return [fund.image, ...linkedImages].filter(Boolean);
+  // Only proceed if linked_fund exists and has data
+  const linkedFund = fund.linked_fund;
+
+  if (linkedFund && "data" in linkedFund && linkedFund.data?.home_slider) {
+    const linkedImages: SliderImage[] = linkedFund.data.home_slider
+      .map((slide) => slide.image)
+      .filter((image): image is SliderImage => Boolean(image));
+
+    images.push(...linkedImages);
+  }
+
+  return images;
 };
 
+
 /**
- * Simple automatic slider
+ * Crossfade image slider
  */
-const CrossfadeSlider = ({ images }: { images: any[] }) => {
+const CrossfadeSlider: FC<{ images: SliderImage[] }> = ({ images }) => {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -60,8 +74,6 @@ const CrossfadeSlider = ({ images }: { images: any[] }) => {
   );
 };
 
-
-
 const Fonds: FC<FondsProps> = ({ slice }) => {
   const totalSquares = 100;
   const funds = slice.primary.funds || [];
@@ -76,7 +88,6 @@ const Fonds: FC<FondsProps> = ({ slice }) => {
     ReturnType<typeof makeGrid>
   >([]);
 
-  // Delay initial grid render
   useEffect(() => {
     const timeout = setTimeout(() => {
       setShuffledGrid(makeGrid());
