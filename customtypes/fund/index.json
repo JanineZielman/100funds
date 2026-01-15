@@ -19,6 +19,26 @@
           "placeholder": ""
         }
       },
+      "home_slider": {
+        "type": "Group",
+        "config": {
+          "label": "Home Slider",
+          "repeat": true,
+          "fields": {
+            "image": {
+              "type": "Image",
+              "config": {
+                "label": "Image",
+                "constraint": {
+                  "width": 600,
+                  "height": 600
+                },
+                "thumbnails": []
+              }
+            }
+          }
+        }
+      },
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",

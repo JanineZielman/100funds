@@ -10,6 +10,7 @@ $lblue: #EAEBFF;
   position: absolute;
   top: 40px;
   left: 40px;
+
   @media only screen and (max-width: 600px) {
     grid-template-columns: repeat(5, 1fr);
     max-width: calc(100vw - 40px);
@@ -25,19 +26,22 @@ $lblue: #EAEBFF;
   justify-content: center;
   overflow: hidden;
   box-sizing: content-box;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   position: relative;
-   &:hover{
-    img{
+
+  &:hover {
+    img {
       opacity: 0;
     }
-    .fundContent{
+
+    .fundContent {
       // z-index: 2;
       // position: absolute;
       background-color: $lblue;
       // transform: scale(1.1);
       transform-origin: center;
-      h3{
+
+      h3 {
         opacity: 1;
         margin-top: 0;
       }
@@ -77,6 +81,7 @@ $lblue: #EAEBFF;
     opacity: 0;
     transform: scale(0.8);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -87,6 +92,7 @@ $lblue: #EAEBFF;
   0% {
     opacity: 0;
   }
+
   100% {
     opacity: 1;
   }
@@ -114,3 +120,28 @@ $lblue: #EAEBFF;
   }
 }
 
+
+.crossfadeSlider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 2;
+}

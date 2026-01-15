@@ -46,11 +46,22 @@
 							[
 								"link",
 								{
-									"__TYPE__": "LinkContent",
 									"key": "76d1d43f-b6d8-4237-9ae4-1a9ba59b7706",
+									"__TYPE__": "LinkContent",
 									"value": {
 										"__TYPE__": "ExternalLink",
 										"url": "http://twitter.com"
+									}
+								}
+							],
+							[
+								"linked_fund",
+								{
+									"__TYPE__": "LinkContent",
+									"key": "42eef5c7-688d-4fed-b7cb-6b2181ec422e",
+									"value": {
+										"__TYPE__": "DocumentLink",
+										"id": "mock_document_id"
 									}
 								}
 							]

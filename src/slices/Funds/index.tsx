@@ -15,19 +15,68 @@ function shuffle<T>(array: T[]): T[] {
   return [...array].sort(() => Math.random() - 0.5);
 }
 
+/**
+ * Collects all images for a fund:
+ * - the fund's own image
+ * - all images from linked_fund.home_slider
+ */
+const getFundImages = (fund: any) => {
+  const linkedImages =
+    fund?.linked_fund?.data?.home_slider?.map(
+      (slide: any) => slide.image
+    ) || [];
+
+  return [fund.image, ...linkedImages].filter(Boolean);
+};
+
+/**
+ * Simple automatic slider
+ */
+const CrossfadeSlider = ({ images }: { images: any[] }) => {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % images.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  return (
+    <div className={styles.crossfadeSlider}>
+      {images.map((image, i) => (
+        <div
+          key={i}
+          className={`${styles.slide} ${i === index ? styles.active : ""
+            }`}
+        >
+          <PrismicNextImage field={image} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+
+
 const Fonds: FC<FondsProps> = ({ slice }) => {
   const totalSquares = 100;
   const funds = slice.primary.funds || [];
 
-  const makeGrid = () => shuffle([
-    ...funds,
-    ...Array(totalSquares - funds.length).fill(null),
-  ]);
+  const makeGrid = () =>
+    shuffle([
+      ...funds,
+      ...Array(totalSquares - funds.length).fill(null),
+    ]);
 
-  const [shuffledGrid, setShuffledGrid] = useState<ReturnType<typeof makeGrid>>([]);
-  // const [cycle, setCycle] = useState(0);
+  const [shuffledGrid, setShuffledGrid] = useState<
+    ReturnType<typeof makeGrid>
+  >([]);
 
-  // Delay initial grid render by 2 seconds
+  // Delay initial grid render
   useEffect(() => {
     const timeout = setTimeout(() => {
       setShuffledGrid(makeGrid());
@@ -36,38 +85,36 @@ const Fonds: FC<FondsProps> = ({ slice }) => {
     return () => clearTimeout(timeout);
   }, [funds]);
 
-  // reshuffle every 5s
-  // useEffect(() => {
-  //   if (shuffledGrid.length === 0) return; // don't start interval until grid is shown
-  //   const interval = setInterval(() => {
-  //     setShuffledGrid(makeGrid());
-  //     setCycle((c) => c + 1);
-  //   }, 5000);
-
-  //   return () => clearInterval(interval);
-  // }, [funds, shuffledGrid]);
-
   return (
     <section className={styles.grid}>
       {shuffledGrid.map((fund, i) => (
         <div
-          key={`cycle-${i}`} // force animation on each cycle
-          className={`${styles.square} ${fund ? styles.revealed : styles.empty}`}
+          key={`cycle-${i}`}
+          className={`${styles.square} ${fund ? styles.revealed : styles.empty
+            }`}
           style={{ animationDelay: `${i * 0.02}s` }}
         >
-          {fund ? (
+          {fund && (
             <div className={styles.fundContent}>
               <PrismicNextLink field={fund.link}>
                 <h3>{fund.title}</h3>
-                <PrismicNextImage field={fund.image} />
+
+                {(() => {
+                  const images = getFundImages(fund);
+
+                  return images.length > 1 ? (
+                    <CrossfadeSlider images={images} />
+                  ) : (
+                    <PrismicNextImage field={fund.image} />
+                  );
+                })()}
               </PrismicNextLink>
             </div>
-          ) : null}
+          )}
         </div>
       ))}
     </section>
   );
 };
-
 
 export default Fonds;

@@ -45,6 +45,27 @@
                   "allowText": false,
                   "repeat": false
                 }
+              },
+              "linked_fund": {
+                "type": "Link",
+                "config": {
+                  "label": "Linked Fund",
+                  "select": "document",
+                  "repeat": false,
+                  "customtypes": [
+                    {
+                      "id": "fund",
+                      "fields": [
+                        {
+                          "id": "home_slider",
+                          "fields": [
+                            "image"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             }
           }
