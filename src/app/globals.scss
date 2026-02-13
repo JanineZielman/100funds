@@ -11,7 +11,7 @@ $lpurple: #F1EDFF;
 $green: #5b7915;
 $lgreen: #EFF8D9;
 
-body{
+body {
   margin: 0;
   padding: 0;
   font-family: poppins;
@@ -20,15 +20,15 @@ body{
   overflow-x: hidden;
 }
 
-.colors{
-  .color{
+.colors {
+  .color {
     position: fixed;
     z-index: 3;
   }
 }
 
-.colors{
-  .color0{
+.colors {
+  .color0 {
     background-color: $blue;
     width: calc(100vw / 3);
     height: 50vh;
@@ -37,7 +37,8 @@ body{
     left: 0;
     z-index: 9;
   }
-  .color1{
+
+  .color1 {
     background-color: $yellow;
     width: calc(100vw / 3);
     height: 50vh;
@@ -46,7 +47,8 @@ body{
     animation: colorAni2 1s ease 1s 1 forwards;
     z-index: 8;
   }
-  .color2{
+
+  .color2 {
     background-color: $purple;
     width: calc((100vw / 3) * 2);
     height: 50vh;
@@ -54,7 +56,8 @@ body{
     bottom: 0;
     left: 0;
   }
-  .color3{
+
+  .color3 {
     background-color: $green;
     width: calc(100vw / 3);
     height: 100vh;
@@ -65,88 +68,143 @@ body{
 }
 
 @keyframes colorAni1 {
-  0%   {width: calc(100vw / 3); height: 50vh;}
-  100%  {width: 5vh; height: 100vh;}
+  0% {
+    width: calc(100vw / 3);
+    height: 50vh;
+  }
+
+  100% {
+    width: 5vh;
+    height: 100vh;
+  }
 }
 
 @keyframes colorAni2 {
-  0%   {height: 50vh;  width: calc(100vw / 3); left: calc(100vw / 3);}
-  100%  {height: 5vh; width: 100vw; left: 0;}
+  0% {
+    height: 50vh;
+    width: calc(100vw / 3);
+    left: calc(100vw / 3);
+  }
+
+  100% {
+    height: 5vh;
+    width: 100vw;
+    left: 0;
+  }
 }
 
 @keyframes colorAni3 {
-  0%   {height: 50vh; width: calc((100vw / 3) * 2)}
-  100%  {height: 5vh; width: 100vw;}
+  0% {
+    height: 50vh;
+    width: calc((100vw / 3) * 2)
+  }
+
+  100% {
+    height: 5vh;
+    width: 100vw;
+  }
 }
 
 @keyframes colorAni4 {
-  0%   { width: calc(100vw / 3);}
-  100%  {width: 5vh;}
+  0% {
+    width: calc(100vw / 3);
+  }
+
+  100% {
+    width: 5vh;
+  }
 }
 
-.join{
+.join {
   background-color: $lpurple;
-  .colors{
-    .color0{
+
+  .navigation {
+    background-color: $lpurple;
+  }
+
+  .colors {
+    .color0 {
       background-color: $purple;
     }
-    .color1{
+
+    .color1 {
       background-color: $blue;
     }
-    .color2{
+
+    .color2 {
       background-color: $green;
     }
-    .color3{
+
+    .color3 {
       background-color: $yellow;
     }
   }
-  .logo{
+
+  .logo {
     background-color: $purple;
   }
 }
 
-.about{
+.about {
   background-color: $lgreen;
-  .colors{
-    .color0{
+
+  .navigation {
+    background-color: $lgreen;
+  }
+
+  .colors {
+    .color0 {
       background-color: $green;
     }
-    .color1{
+
+    .color1 {
       background-color: $purple;
     }
-    .color2{
+
+    .color2 {
       background-color: $yellow;
     }
-    .color3{
+
+    .color3 {
       background-color: $blue;
     }
   }
-  .logo{
+
+  .logo {
     background-color: $green;
   }
 }
 
 
-.contact{
+.contact {
   background-color: $lyellow;
   min-height: 100vh;
-  .colors{
-    .color0{
+
+  .navigation {
+    background-color: $lyellow;
+  }
+
+  .colors {
+    .color0 {
       background-color: $yellow;
     }
-    .color1{
+
+    .color1 {
       background-color: $green;
     }
-    .color2{
+
+    .color2 {
       background-color: $blue;
     }
-    .color3{
+
+    .color3 {
       background-color: $purple;
     }
   }
-  .logo{
+
+  .logo {
     background-color: $yellow;
-    position: relative!important;
+    position: relative !important;
     z-index: 0;
     display: block;
     transform: none;
@@ -159,12 +217,13 @@ body{
     height: 550px;
     mask-repeat: no-repeat;
   }
-  .content{
+
+  .content {
     padding-top: 0;
   }
 }
 
-.logo{
+.logo {
   width: 500px;
   height: 300px;
   max-width: 90vw;
@@ -180,20 +239,24 @@ body{
   z-index: 2;
 }
 
-a{
+a {
   color: inherit;
   text-decoration: none;
 }
 
-.navigation{
+.navigation {
   position: fixed;
-  top: 10vh;
+  top: 8vh;
   display: flex;
   justify-content: center;
+  align-items: center;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
-  a{
+  border-radius: 25px;
+  background-color: $lblue;
+
+  a {
     margin: 0 24px;
     font-size: 20px;
     font-weight: 500;
@@ -201,29 +264,34 @@ a{
 }
 
 
-.content{
+.content {
   // min-height: 100vh;
   // padding: 0 8vw;
   padding-top: 160px;
   padding-bottom: 140px;
-  p{
+
+  p {
     font-family: merriweather;
     line-height: 1.8;
     font-size: 17px;
   }
-  ul{
+
+  ul {
     padding-inline-start: 60px;
   }
-  li{
+
+  li {
     font-family: merriweather;
     line-height: 1.8;
     font-size: 17px;
     margin-bottom: 24px;
     position: relative;
   }
-  ul li{
+
+  ul li {
     list-style-type: none;
-    &:before{
+
+    &:before {
       content: "";
       position: absolute;
       top: 50%;
@@ -235,8 +303,9 @@ a{
       margin-left: -50px;
     }
   }
-  h2{
-    &:before{
+
+  h2 {
+    &:before {
       content: "";
       position: absolute;
       width: 20px;
@@ -248,18 +317,25 @@ a{
   }
 }
 
-.slides-5{
-  width: 90vw!important;
-  margin-left: 5vw!important;
-  margin-right: 5vw!important;
+.slides-5,
+.slides-4 {
+  width: 90vw !important;
+  margin-left: 5vw !important;
+  margin-right: 5vw !important;
 }
 
-.crop-false.slides{
+.crop-false.slides-1 {
+  max-width: 700px;
+  margin: auto;
+}
+
+.crop-false.slides {
   // margin-top: 100px;
   mix-blend-mode: multiply;
-  .slick-slide {
-    img{
-      object-fit: contain!important;
+
+  .swiper-slide {
+    img {
+      object-fit: contain !important;
       width: 60%;
       margin: auto;
       margin-bottom: 24px;
@@ -267,7 +343,12 @@ a{
   }
 }
 
-.small-logo{
+.small-logo {
   width: 40px;
   height: 40px;
+
+  img {
+    height: 80%;
+    margin-top: 10%;
+  }
 }
