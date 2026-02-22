@@ -1,11 +1,12 @@
 'use client'
-import { FC } from "react";
+import { FC, useState } from "react";
 import { Content } from "@prismicio/client";
 import { SliceComponentProps, PrismicRichText } from "@prismicio/react";
 import { PrismicNextImage } from "@prismicio/next";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from 'swiper/modules';
+import type { Swiper as SwiperType } from "swiper";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -19,39 +20,59 @@ const Slider: FC<SliderProps> = ({ slice }) => {
   const totalSlides = slice.primary.slides.length;
   const maxSlidesToShow = Number(slice.primary.slides_to_show) || 3;
 
-  const slidesToShow = Math.min(maxSlidesToShow, totalSlides);
+  const desktopSlides = Math.min(maxSlidesToShow, totalSlides);
 
-  // Duplicate slides manually if totalSlides < slidesToShow*2 for smooth looping
-  const duplicatedSlides = totalSlides < slidesToShow * 2
-    ? [...slice.primary.slides, ...slice.primary.slides]
-    : slice.primary.slides;
+  const [currentSlidesPerView, setCurrentSlidesPerView] = useState(1);
+
+  const canSlide = totalSlides > currentSlidesPerView;
+  const shouldCenterSlides = totalSlides <= 2;
+
+  const duplicatedSlides =
+    canSlide && totalSlides < currentSlidesPerView * 2
+      ? [...slice.primary.slides, ...slice.primary.slides]
+      : slice.primary.slides;
+
+  const handleSwiperUpdate = (swiper: SwiperType) => {
+    const spv = Number(swiper.params.slidesPerView) || 1;
+    setCurrentSlidesPerView(spv);
+  };
 
   return (
     <section
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className={`${styles.slider} slides-${slidesToShow} slides crop-${slice.primary.crop}`}
+      className={`${styles.slider} slides-${desktopSlides} slides crop-${slice.primary.crop}`}
     >
       {slice.primary.title && <h2>{slice.primary.title}</h2>}
 
       <Swiper
         modules={[Autoplay, Navigation]}
-        spaceBetween={16}
-        slidesPerView={slidesToShow}
-        centeredSlides={true}
-        loop={true}  // always loop
+        spaceBetween={10}
+        slidesPerView={desktopSlides}
+        centeredSlides={shouldCenterSlides}
+        loop={canSlide}
         speed={1200}
-        autoplay={{
-          delay: 4000,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
+        autoplay={
+          canSlide
+            ? {
+              delay: 4000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }
+            : false
+        }
+        allowTouchMove={canSlide}
+        simulateTouch={canSlide}
+        watchOverflow={true}
+
         breakpoints={{
           0: { slidesPerView: Math.min(1, totalSlides) },
           600: { slidesPerView: Math.min(2, totalSlides) },
-          1024: { slidesPerView: slidesToShow },
+          1024: { slidesPerView: desktopSlides },
         }}
-      // navigation
+
+        onInit={handleSwiperUpdate}
+        onBreakpoint={handleSwiperUpdate}
       >
         {duplicatedSlides.map((item, i) => (
           <SwiperSlide key={i} className={styles.slide}>
